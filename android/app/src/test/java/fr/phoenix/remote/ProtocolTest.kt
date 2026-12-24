@@ -383,22 +383,17 @@ class ControlReliabilityTest {
         val ime = Proto.Writer().messageField(20) {
             messageField(1) {
                 intField(1, 5)
-                stringField(12, "fr.phoenixflix.tv")
+                stringField(12, "com.example.tv")
             }
             messageField(2) { intField(1, 0) }
         }.toByteArray()
         val decodedApp = RemoteProtocol.decode(ime) as RemoteProtocol.Incoming.CurrentApp
-        assertEquals("fr.phoenixflix.tv", decodedApp.packageName)
+        assertEquals("com.example.tv", decodedApp.packageName)
     }
 
     @Test
-    fun `app link PhoenixFlix TV champ 90 sans secret`() {
-        assertEquals("fr.phoenixflix.tv", RemoteProtocol.PHOENIXFLIX_TV_PACKAGE)
-        assertEquals(
-            "market://launch?id=fr.phoenixflix.tv",
-            RemoteProtocol.PHOENIXFLIX_TV_APP_LINK,
-        )
-        val payload = RemoteProtocol.appLinkLaunch(RemoteProtocol.PHOENIXFLIX_TV_APP_LINK)
+    fun `app link generique champ 90 sans secret`() {
+        val payload = RemoteProtocol.appLinkLaunch("market://launch?id=com.example.tv")
         val reader = Proto.Reader(payload)
         val (field, _) = reader.nextField()!!
         assertEquals(90, field)
@@ -406,7 +401,7 @@ class ControlReliabilityTest {
         val (innerField, _) = inner.nextField()!!
         assertEquals(1, innerField)
         assertEquals(
-            "market://launch?id=fr.phoenixflix.tv",
+            "market://launch?id=com.example.tv",
             inner.readString(),
         )
     }

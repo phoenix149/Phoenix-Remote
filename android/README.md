@@ -1,6 +1,6 @@
 # Phoenix Remote — Android
 
-Phoenix Remote 0.1.3 (contrôle fiable validé en usage réel, lancement PhoenixFlix TV inclus). Application séparée,
+Phoenix Remote 0.1.3 (contrôle fiable validé en usage réel). Application séparée,
 package figé `fr.phoenix.remote`.
 
 ## Architecture
@@ -25,8 +25,8 @@ package figé `fr.phoenix.remote`.
   empreinte publique du certificat de la box).
 - `RemoteEngine.kt` — sessions TLS, épinglage du certificat de la box,
   reconnexion automatique sans code, écrivain de contrôle sérialisé
-  hors thread d'interface, file de touches bornée, lancement
-  PhoenixFlix TV par app link ; `ControlQueue.kt` — file testable.
+  hors thread d'interface, file de touches bornée ;
+  `ControlQueue.kt` — file testable.
 - `Discovery.kt` — mDNS `_androidtvremote2._tcp` via NsdManager,
   sans permission de localisation, résolutions séquentielles
   anti-crash ; `DiscoveryLogic.kt` — déduplication testable.

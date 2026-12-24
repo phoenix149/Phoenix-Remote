@@ -63,14 +63,6 @@ object RemoteProtocol {
             intField(1, value)
         }.toByteArray()
 
-    // PhoenixFlix TV installé sur la box (package vérifié dans le projet
-    // PhoenixFlix TV). Aucun deep link propre n'est déclaré dans son
-    // manifeste : le mécanisme documenté du protocole transforme un
-    // package nu en market://launch?id=<package>, résolu par la box.
-    // Aucune source, aucun secret dans ce lien.
-    const val PHOENIXFLIX_TV_PACKAGE = "fr.phoenixflix.tv"
-    const val PHOENIXFLIX_TV_APP_LINK = "market://launch?id=$PHOENIXFLIX_TV_PACKAGE"
-
     /** remote_app_link_launch_request = champ 90 { app_link = 1 }. */
     fun appLinkLaunch(appLink: String): ByteArray =
         Proto.Writer().messageField(90) {

@@ -451,7 +451,6 @@ fun RemoteScreen(
     profile: BoxProfile,
     linkState: LinkState,
     onKey: (RemoteKey) -> Unit,
-    onPhoenixFlix: () -> Unit,
     onPairing: () -> Unit,
 ) {
     Column(
@@ -596,13 +595,11 @@ fun RemoteScreen(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(9.dp),
         ) {
-            KeyButton("PhoenixFlix", IconKind.FLAME, Modifier.weight(1.35f), primary = true) { onPhoenixFlix() }
             KeyButton("Muet", IconKind.MUTE, Modifier.weight(1f)) { onKey(RemoteKey.MUTE) }
             KeyButton("Voix", IconKind.MIC, Modifier.weight(1f), enabled = false) {}
         }
         Text(
-            "PhoenixFlix lance PhoenixFlix TV directement sur la box appairée. " +
-                "Clavier et voix arriveront dans les briques suivantes.",
+            "Clavier et voix arriveront dans les briques suivantes.",
             fontSize = 12.sp,
             color = PhoenixColors.Faint,
             modifier = Modifier.padding(top = 10.dp, bottom = 16.dp),

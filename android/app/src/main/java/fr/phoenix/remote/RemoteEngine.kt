@@ -75,13 +75,12 @@ class RemoteEngine(
     private val writeLock = Any()
     @Volatile private var connected = false
     private val pendingKeys = PendingKeyQueue(capacity = 8, ttlMs = PENDING_KEY_TTL_MS)
-    @Volatile private var pendingPhoenixLaunchAtMs: Long? = null
 
     // Écrivain unique de la session de contrôle. Point critique 0.1.3 :
     // les touches viennent du thread d'interface Android ; écrire dans
     // le socket depuis ce thread lève une erreur réseau, que la 0.1.2
     // transformait en fermeture de session. Toutes les écritures de
-    // contrôle (configure, set_active, ping, touches, app link) passent
+    // contrôle (configure, set_active, ping, touches) passent
     // donc ici, sérialisées dans l'ordre d'émission.
     private val controlWriter = Executors.newSingleThreadExecutor { runnable ->
         Thread(runnable, "phoenix-remote-writer").apply { isDaemon = true }
@@ -855,15 +854,6 @@ class RemoteEngine(
                     "(code ${key.keyCode}, direction SHORT)",
             )
         }
-        val launchAt = pendingPhoenixLaunchAtMs
-        if (launchAt != null) {
-            pendingPhoenixLaunchAtMs = null
-            if (System.currentTimeMillis() - launchAt < PENDING_KEY_TTL_MS) {
-                submitPhoenixLaunch(sessionId, socket, queued = true)
-            } else {
-                log.add("PhoenixFlix : demande en attente abandonnée, reconnexion trop tardive")
-            }
-        }
     }
 
     /**
@@ -894,34 +884,6 @@ class RemoteEngine(
             },
         )
         return false
-    }
-
-    /**
-     * Lance PhoenixFlix TV sur la box appairée via
-     * remote_app_link_launch_request (champ 90). Aucun lancement sur le
-     * téléphone, aucune source ni secret dans le lien.
-     */
-    fun launchPhoenixFlix(): Boolean {
-        val socket = controlSocket
-        val sessionId = activeSessionId
-        if (connected && socket != null && !socket.isClosed && sessionId != 0L) {
-            submitPhoenixLaunch(sessionId, socket, queued = false)
-            return true
-        }
-        pendingPhoenixLaunchAtMs = System.currentTimeMillis()
-        log.add("PhoenixFlix : lancement mis en attente de reconnexion, aucun code à retaper")
-        return false
-    }
-
-    private fun submitPhoenixLaunch(sessionId: Long, socket: SSLSocket, queued: Boolean) {
-        submitControlWrite(
-            sessionId, socket,
-            RemoteProtocol.appLinkLaunch(RemoteProtocol.PHOENIXFLIX_TV_APP_LINK),
-            "PhoenixFlix : remote_app_link_launch_request envoyée à la box" +
-                (if (queued) " après reconnexion" else "") +
-                " (lien application TV, sans source ni secret) ; " +
-                "confirmation par l'application au premier plan au journal",
-        )
     }
 
     fun isConnected(): Boolean = connected

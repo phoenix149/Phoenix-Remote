@@ -99,14 +99,6 @@ class MainActivity : ComponentActivity() {
                             profile = profile,
                             linkState = linkState,
                             onKey = ::onKey,
-                            onPhoenixFlix = {
-                                val sent = engine.launchPhoenixFlix()
-                                toast = if (sent) {
-                                    "PhoenixFlix : lancement demandé sur la box…"
-                                } else {
-                                    "PhoenixFlix en attente de reconnexion, aucun code à retaper…"
-                                }
-                            },
                             onPairing = { screen = Screen.PAIRING },
                         )
                         Screen.PAIRING -> PairingScreen(
