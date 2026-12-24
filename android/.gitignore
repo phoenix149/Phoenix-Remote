@@ -1,0 +1,13 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.jks
+*.keystore
+keystore.properties
+
+# Binaires reconstruits depuis le base64 versionné — hors dépôt
+gradle/wrapper/gradle-wrapper.jar
+app/src/main/res/drawable-nodpi/phoenix_remote_logo.webp
+app/src/main/res/mipmap-*/ic_launcher.webp
+app/src/main/res/mipmap-*/ic_launcher_foreground.webp

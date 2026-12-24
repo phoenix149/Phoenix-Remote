@@ -1,0 +1,17 @@
+# Builds et artefacts locaux — jamais dans le dépôt public
+*.apk
+*.aab
+.gradle/
+build/
+app/build/
+android/build/
+android/app/build/
+android/.gradle/
+android/.kotlin/
+local.properties
+android/local.properties
+
+# Signature et secrets — hors dépôt, toujours
+*.jks
+*.keystore
+keystore.properties
